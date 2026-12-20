@@ -157,11 +157,11 @@
         }
       },
       "topic": "gw/v1/galvanicvoice/GW-GV-2622-0002/cmd",
-      "payload": "{\"command\":\"set_channel\",\"channel\":\"beta\",\"request_id\":\"39d13bef-7be0-4f6b-8591-261ff857b24a\",\"copies\":[{\"device_id\":\"gw-gv-2622-0003\",\"payload\":{\"command\":\"set_channel\",\"channel\":\"beta\",\"request_id\":\"39d13bef-7be0-4f6b-8591-261ff857b24a\"}}]}",
+      "payload": "{\"command\":\"set_channel\",\"channel\":\"beta\",\"request_id\":\"06f9c2ae-ea71-433a-955c-6a2880d07ca9\",\"copies\":[{\"device_id\":\"gw-gv-2622-0003\",\"payload\":{\"command\":\"set_channel\",\"channel\":\"beta\",\"request_id\":\"06f9c2ae-ea71-433a-955c-6a2880d07ca9\"}}]}",
       "qos": 1,
       "retain": false,
       "volatile": {
-        "request_id": "39d13bef-7be0-4f6b-8591-261ff857b24a"
+        "request_id": "06f9c2ae-ea71-433a-955c-6a2880d07ca9"
       }
     },
     {
@@ -432,11 +432,11 @@
         "value": true
       },
       "topic": "gw/v1/galvanicvoice/gw-gv-2622-0002/param/set",
-      "payload": "{\"rid\":\"585803a4-34b9-4717-8026-5787e6ec1c8a\",\"set\":{\"led.full_dark\":true}}",
+      "payload": "{\"rid\":\"5aac5fe6-f08a-47fd-aaa2-a09d81ed6598\",\"set\":{\"led.full_dark\":true}}",
       "qos": 1,
       "retain": false,
       "volatile": {
-        "rid": "585803a4-34b9-4717-8026-5787e6ec1c8a"
+        "rid": "5aac5fe6-f08a-47fd-aaa2-a09d81ed6598"
       }
     },
     {
@@ -446,12 +446,12 @@
         "voice": "GW-GV-2622-0002"
       },
       "topic": "gw/v1/galvanicvoice/GW-GV-2622-0002/time/set",
-      "payload": "{\"utc\":\"2026-12-14T19:47:41.572525Z\",\"source\":\"app\",\"timestamp_ms\":1797277661572}",
+      "payload": "{\"utc\":\"2026-12-20T11:09:09.821134Z\",\"source\":\"app\",\"timestamp_ms\":1797764949821}",
       "qos": 1,
       "retain": false,
       "volatile": {
-        "utc": "2026-12-14T19:47:41.572525Z",
-        "timestamp_ms": 1797277661572
+        "utc": "2026-12-20T11:09:09.821134Z",
+        "timestamp_ms": 1797764949821
       }
     },
     {
@@ -465,11 +465,11 @@
         "by_uid": "u-owner"
       },
       "topic": "gw/v1/galvanicvoice/gw-gv-2622-0002/settings/captain/set",
-      "payload": "{\"op\":\"set\",\"captain_uid\":\"u-cap\",\"captain_name\":\"Ana\",\"by_uid\":\"u-owner\",\"req_id\":\"u-owner_1797277661655650\"}",
+      "payload": "{\"op\":\"set\",\"captain_uid\":\"u-cap\",\"captain_name\":\"Ana\",\"by_uid\":\"u-owner\",\"req_id\":\"u-owner_1797764949905337\"}",
       "qos": 1,
       "retain": false,
       "volatile": {
-        "req_id": "u-owner_1797277661655650"
+        "req_id": "u-owner_1797764949905337"
       }
     },
     {
@@ -481,11 +481,11 @@
         "by_uid": "u-owner"
       },
       "topic": "gw/v1/galvanicvoice/gw-gv-2622-0002/settings/captain/set",
-      "payload": "{\"op\":\"clear\",\"by_uid\":\"u-owner\",\"req_id\":\"u-owner_1797277661740226\"}",
+      "payload": "{\"op\":\"clear\",\"by_uid\":\"u-owner\",\"req_id\":\"u-owner_1797764949990095\"}",
       "qos": 1,
       "retain": false,
       "volatile": {
-        "req_id": "u-owner_1797277661740226"
+        "req_id": "u-owner_1797764949990095"
       }
     },
     {
@@ -552,13 +552,13 @@
         "window_s": 900
       },
       "topic": "gw/v1/galvanicvoice/GW-GV-2622-0002/logs/tail/request",
-      "payload": "{\"request_id\":\"logs_GW-GV-2622-0002_1797277662097\",\"from_ts\":1797276762,\"to_ts\":1797277662}",
+      "payload": "{\"request_id\":\"logs_GW-GV-2622-0002_1797764950347\",\"from_ts\":1797764050,\"to_ts\":1797764950}",
       "qos": 1,
       "retain": false,
       "volatile": {
-        "request_id": "logs_GW-GV-2622-0002_1797277662097",
-        "from_ts": 1797276762,
-        "to_ts": 1797277662
+        "request_id": "logs_GW-GV-2622-0002_1797764950347",
+        "from_ts": 1797764050,
+        "to_ts": 1797764950
       }
     },
     {
@@ -572,11 +572,11 @@
         "limit": 200
       },
       "topic": "gw/v1/galvanicvoice/gw-gv-2622-0002/telemetry/wind/history/request",
-      "payload": "{\"request_id\":\"telemetry_1_1797277662181\",\"from\":1765600000000,\"to\":1765700000000,\"limit\":200}",
+      "payload": "{\"request_id\":\"telemetry_1_1797764950433\",\"from\":1765600000000,\"to\":1765700000000,\"limit\":200}",
       "qos": 1,
       "retain": false,
       "volatile": {
-        "request_id": "telemetry_1_1797277662181"
+        "request_id": "telemetry_1_1797764950433"
       }
     },
     {
@@ -587,11 +587,12 @@
         "kind": "wind"
       },
       "topic": "gw/v1/galvanicvoice/gw-gv-2622-0002/telemetry/wind/history/request",
-      "payload": "{\"request_id\":\"telemetry_1_1797277662264\",\"limit\":1000}",
+      "payload": "{\"request_id\":\"telemetry_1_1797764950516\",\"from\":1797761350516,\"limit\":1000}",
       "qos": 1,
       "retain": false,
       "volatile": {
-        "request_id": "telemetry_1_1797277662264"
+        "request_id": "telemetry_1_1797764950516",
+        "from": 1797761350516
       }
     },
     {
@@ -603,13 +604,13 @@
         "mac": "AA:BB:CC:DD:EE:01"
       },
       "topic": "gw/v1/galvanicvoice/gw-gv-2622-0002/telemetry/bracelet/history/request",
-      "payload": "{\"request_id\":\"bracelet_AA_BB_CC_DD_EE_01_1797277662347\",\"parameter\":\"bracelet\",\"mac\":\"AA:BB:CC:DD:EE:01\",\"from_ts\":1797274062347,\"to_ts\":1797277662347,\"max_points\":500}",
+      "payload": "{\"request_id\":\"bracelet_AA_BB_CC_DD_EE_01_1797764950599\",\"parameter\":\"bracelet\",\"mac\":\"AA:BB:CC:DD:EE:01\",\"from\":1797761350599,\"to\":1797764950599,\"limit\":500}",
       "qos": 1,
       "retain": false,
       "volatile": {
-        "request_id": "bracelet_AA_BB_CC_DD_EE_01_1797277662347",
-        "from_ts": 1797274062347,
-        "to_ts": 1797277662347
+        "request_id": "bracelet_AA_BB_CC_DD_EE_01_1797764950599",
+        "from": 1797761350599,
+        "to": 1797764950599
       }
     },
     {
@@ -620,14 +621,14 @@
         "kind": "system_metrics",
         "max_points": 100
       },
-      "topic": "gw/v1/galvanicvoice/gw-gv-2622-0002/telemetry/system_metrics/history/request",
-      "payload": "{\"request_id\":\"system_metrics_1797277662430\",\"parameter\":\"system_metrics\",\"from_ts\":1797191262430,\"to_ts\":1797277662430,\"max_points\":100}",
+      "topic": "gw/v1/galvanicvoice/gw-gv-2622-0002/telemetry/metrics/history/request",
+      "payload": "{\"request_id\":\"system_metrics_1797764950682\",\"parameter\":\"system_metrics\",\"from\":1797678550682,\"to\":1797764950682,\"limit\":100}",
       "qos": 1,
       "retain": false,
       "volatile": {
-        "request_id": "system_metrics_1797277662430",
-        "from_ts": 1797191262430,
-        "to_ts": 1797277662430
+        "request_id": "system_metrics_1797764950682",
+        "from": 1797678550682,
+        "to": 1797764950682
       }
     },
     {
@@ -641,11 +642,11 @@
         "unacknowledged_only": true
       },
       "topic": "gw/v1/galvanicvoice/gw-gv-2622-0002/telemetry/alerts/history/request",
-      "payload": "{\"request_id\":\"alerts_1797277662513\",\"parameter\":\"alerts\",\"offset\":10,\"limit\":20,\"unacknowledged_only\":true}",
+      "payload": "{\"request_id\":\"alerts_1797764950766\",\"parameter\":\"alerts\",\"offset\":10,\"limit\":20,\"unacknowledged_only\":true}",
       "qos": 1,
       "retain": false,
       "volatile": {
-        "request_id": "alerts_1797277662513"
+        "request_id": "alerts_1797764950766"
       }
     },
     {
@@ -930,11 +931,11 @@
         "uid": "u-cap"
       },
       "topic": "gw/v1/GW-GV-2622-0002/alerts/app_ack",
-      "payload": "{\"code\":\"ANC-003\",\"by\":\"Ana\",\"role\":\"captain\",\"uid\":\"u-cap\",\"ts\":1797277664174}",
+      "payload": "{\"code\":\"ANC-003\",\"by\":\"Ana\",\"role\":\"captain\",\"uid\":\"u-cap\",\"ts\":1797764952431}",
       "qos": 1,
       "retain": false,
       "volatile": {
-        "ts": 1797277664174
+        "ts": 1797764952431
       }
     },
     {
@@ -947,11 +948,11 @@
         "role": "owner"
       },
       "topic": "gw/v1/GW-GV-2622-0002/alerts/app_ack",
-      "payload": "{\"code\":\"MOB_025\",\"by\":\"Ana\",\"role\":\"owner\",\"ts\":1797277664257}",
+      "payload": "{\"code\":\"MOB_025\",\"by\":\"Ana\",\"role\":\"owner\",\"ts\":1797764952515}",
       "qos": 1,
       "retain": false,
       "volatile": {
-        "ts": 1797277664257
+        "ts": 1797764952515
       }
     },
     {
@@ -1016,11 +1017,11 @@
         "serial": "GW-GP-2601-0001"
       },
       "topic": "gw/v1/galvanicvoice/GW-GV-2622-0002/bracelet/register",
-      "payload": "{\"mac\":\"AA:BB:CC:DD:EE:01\",\"serial\":\"GW-GP-2601-0001\",\"registered_at\":\"2026-12-14T19:47:44.676049Z\"}",
+      "payload": "{\"mac\":\"AA:BB:CC:DD:EE:01\",\"serial\":\"GW-GP-2601-0001\",\"registered_at\":\"2026-12-20T11:09:12.931733Z\"}",
       "qos": 0,
       "retain": false,
       "volatile": {
-        "registered_at": "2026-12-14T19:47:44.676049Z"
+        "registered_at": "2026-12-20T11:09:12.931733Z"
       }
     },
     {
@@ -1401,11 +1402,11 @@
         "motor_filter": "all"
       },
       "topic": "gw/v1/command/polar_filter",
-      "payload": "{\"mode\":\"true_wind\",\"motor_filter\":\"all\",\"ts\":1797277686759}",
+      "payload": "{\"mode\":\"true_wind\",\"motor_filter\":\"all\",\"ts\":1797764975017}",
       "qos": 1,
       "retain": false,
       "volatile": {
-        "ts": 1797277686759
+        "ts": 1797764975017
       }
     },
     {
@@ -1416,11 +1417,11 @@
         "preset": "Reef 1"
       },
       "topic": "gw/v1/command/sailing_state",
-      "payload": "{\"sail_config\":3,\"preset\":\"Reef 1\",\"ts\":1797277686843}",
+      "payload": "{\"sail_config\":3,\"preset\":\"Reef 1\",\"ts\":1797764975100}",
       "qos": 1,
       "retain": false,
       "volatile": {
-        "ts": 1797277686843
+        "ts": 1797764975100
       }
     },
     {
@@ -1431,11 +1432,11 @@
         "preset": null
       },
       "topic": "gw/v1/command/sailing_state",
-      "payload": "{\"sail_config\":1,\"preset\":null,\"ts\":1797277686926}",
+      "payload": "{\"sail_config\":1,\"preset\":null,\"ts\":1797764975183}",
       "qos": 1,
       "retain": false,
       "volatile": {
-        "ts": 1797277686926
+        "ts": 1797764975183
       }
     },
     {
@@ -1445,11 +1446,11 @@
         "engine_on": true
       },
       "topic": "gw/v1/command/sailing_state",
-      "payload": "{\"engine_on\":true,\"ts\":1797277687009}",
+      "payload": "{\"engine_on\":true,\"ts\":1797764975268}",
       "qos": 1,
       "retain": false,
       "volatile": {
-        "ts": 1797277687009
+        "ts": 1797764975268
       }
     },
     {
@@ -1460,11 +1461,11 @@
         "engine_rpm": 1800
       },
       "topic": "gw/v1/command/sailing_state",
-      "payload": "{\"engine_mode\":\"manual\",\"engine_rpm\":1800,\"ts\":1797277687092}",
+      "payload": "{\"engine_mode\":\"manual\",\"engine_rpm\":1800,\"ts\":1797764975352}",
       "qos": 1,
       "retain": false,
       "volatile": {
-        "ts": 1797277687092
+        "ts": 1797764975352
       }
     },
     {
@@ -1474,11 +1475,11 @@
         "engine_mode": "auto"
       },
       "topic": "gw/v1/command/sailing_state",
-      "payload": "{\"engine_mode\":\"auto\",\"ts\":1797277687174}",
+      "payload": "{\"engine_mode\":\"auto\",\"ts\":1797764975436}",
       "qos": 1,
       "retain": false,
       "volatile": {
-        "ts": 1797277687174
+        "ts": 1797764975436
       }
     },
     {
@@ -1503,11 +1504,11 @@
         "class": "wind"
       },
       "topic": "gw/v1/command/instrument_forget",
-      "payload": "{\"class\":\"wind\",\"ts\":1797277687340}",
+      "payload": "{\"class\":\"wind\",\"ts\":1797764975603}",
       "qos": 1,
       "retain": false,
       "volatile": {
-        "ts": 1797277687340
+        "ts": 1797764975603
       }
     },
     {
@@ -1635,11 +1636,11 @@
         "thumb": "AAAA"
       },
       "topic": "gw/v1/crew/c1/photo",
-      "payload": "{\"thumb\":\"AAAA\",\"ts\":1797277692006}",
+      "payload": "{\"thumb\":\"AAAA\",\"ts\":1797764980273}",
       "qos": 1,
       "retain": true,
       "volatile": {
-        "ts": 1797277692006
+        "ts": 1797764980273
       }
     },
     {
@@ -1649,11 +1650,11 @@
         "crew_id": "c1"
       },
       "topic": "gw/v1/crew/c1/acknowledge",
-      "payload": "{\"crew_id\":\"c1\",\"timestamp\":1797277692089}",
+      "payload": "{\"crew_id\":\"c1\",\"timestamp\":1797764980356}",
       "qos": 1,
       "retain": false,
       "volatile": {
-        "timestamp": 1797277692089
+        "timestamp": 1797764980356
       }
     },
     {
@@ -1666,11 +1667,11 @@
         "photo_url": "https://x/p.jpg"
       },
       "topic": "gw/v1/crew/presence/u1",
-      "payload": "{\"user_uuid\":\"u1\",\"name\":\"Ana\",\"email\":\"ana@example.org\",\"photo_url\":\"https://x/p.jpg\",\"connected_at\":1797277692172}",
+      "payload": "{\"user_uuid\":\"u1\",\"name\":\"Ana\",\"email\":\"ana@example.org\",\"photo_url\":\"https://x/p.jpg\",\"connected_at\":1797764980439}",
       "qos": 1,
       "retain": true,
       "volatile": {
-        "connected_at": 1797277692172
+        "connected_at": 1797764980439
       }
     },
     {
@@ -1681,11 +1682,11 @@
         "name": "Bo"
       },
       "topic": "gw/v1/crew/presence/u2",
-      "payload": "{\"user_uuid\":\"u2\",\"name\":\"Bo\",\"connected_at\":1797277692255}",
+      "payload": "{\"user_uuid\":\"u2\",\"name\":\"Bo\",\"connected_at\":1797764980522}",
       "qos": 1,
       "retain": true,
       "volatile": {
-        "connected_at": 1797277692255
+        "connected_at": 1797764980522
       }
     },
     {

@@ -695,7 +695,7 @@ export const CATALOGUE: readonly Row[] = [
     kind: 'mqtt',
     description:
       'Ask a Voice for a telemetry history (wind, bracelet, system_metrics, alerts), as the app does. ' +
-      'Returns once sent. The Voice answers on gw/v1/galvanicvoice/<voice>/telemetry/<kind>/history/response, not retained, and only when from > 0 and to > from (firmware mqtt_publisher.cpp:602-609): the bracelet, system_metrics and alerts requests, built as the app builds them, carry from_ts/to_ts and are not answered. The app reads these histories over REST (history_telemetry).',
+      'Returns once sent. The Voice answers on gw/v1/galvanicvoice/<voice>/telemetry/<type>/history/response, not retained, and only when from > 0 and to > from (firmware mqtt_publisher.cpp:597-610). wind without from asks for the last hour; system_metrics is served as type metrics. The alerts request is not answered: the Voice has no alerts history over MQTT (use history_alerts). The app reads these histories over REST (history_telemetry).',
     // mqtt_device_commands.dart:713 wind, :728 bracelet, :742 system_metrics, :806 alerts; defaults theirs.
     input: z.object({
       voice: level,
@@ -718,7 +718,8 @@ export const CATALOGUE: readonly Row[] = [
             t('wind'),
             om(
               ['request_id', c.v.at('request_id', () => `telemetry_${++telemetryCounter}_${now()}`)],
-              ['from', opt<number>(a, 'from')],
+              // #1810: the Voice rejects a request with no from; the app defaults it to the last hour.
+              ['from', opt<number>(a, 'from') ?? c.v.at('from', () => now() - 3_600_000)],
               ['to', opt<number>(a, 'to')],
               ['limit', opt<number>(a, 'limit') ?? 1000],
             ),
@@ -733,22 +734,24 @@ export const CATALOGUE: readonly Row[] = [
               ['request_id', c.v.at('request_id', () => `bracelet_${mac.replaceAll(':', '_')}_${now()}`)],
               ['parameter', 'bracelet'],
               ['mac', mac],
-              ['from_ts', c.v.at('from_ts', () => now() - lookback)],
-              ['to_ts', c.v.at('to_ts', () => now())],
-              ['max_points', opt<number>(a, 'max_points') ?? 500],
+              // #1810: from/to/limit are the keys the Voice reads (firmware mqtt_publisher.cpp:597-600).
+              ['from', c.v.at('from', () => now() - lookback)],
+              ['to', c.v.at('to', () => now())],
+              ['limit', opt<number>(a, 'max_points') ?? 500],
             ),
           );
         }
         case 'system_metrics': {
           const lookback = opt<number>(a, 'lookback_ms') ?? 86_400_000;
           return json(
-            t('system_metrics'),
+            // #1810: served as type metrics (firmware mqtt_publisher.cpp:932).
+            t('metrics'),
             om(
               ['request_id', c.v.at('request_id', () => `system_metrics_${now()}`)],
               ['parameter', 'system_metrics'],
-              ['from_ts', c.v.at('from_ts', () => now() - lookback)],
-              ['to_ts', c.v.at('to_ts', () => now())],
-              ['max_points', opt<number>(a, 'max_points') ?? 500],
+              ['from', c.v.at('from', () => now() - lookback)],
+              ['to', c.v.at('to', () => now())],
+              ['limit', opt<number>(a, 'max_points') ?? 500],
             ),
           );
         }
