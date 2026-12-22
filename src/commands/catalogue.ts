@@ -1259,25 +1259,6 @@ export const CATALOGUE: readonly Row[] = [
       return json(t, om(['action', 'install'], ['url', url]));
     },
   },
-  {
-    tool: 'sim_zone_set',
-    kind: 'mqtt',
-    description: 'Simulator: the zone override (galvanicvoice/sim/zone/set); AUTO clears it.',
-    // mqtt_service.dart:2832-2836: the zone as plain text.
-    input: z.object({ zone: z.string() }),
-    build: (a) => ({ topic: 'galvanicvoice/sim/zone/set', payload: s(a, 'zone'), qos: 1, retain: false }),
-  },
-  {
-    tool: 'sim_daylight_set',
-    kind: 'mqtt',
-    description: 'Simulator: the daylight override (galvanicvoice/sim/daylight/set); null = AUTO.',
-    // mqtt_service.dart:2839-2843.
-    input: z.object({ daylight: z.boolean().nullable() }),
-    build(a) {
-      const d = a['daylight'] as boolean | null | undefined;
-      return { topic: 'galvanicvoice/sim/daylight/set', payload: d === null || d === undefined ? 'AUTO' : d ? 'true' : 'false', qos: 1, retain: false };
-    },
-  },
   // ---- REST, to the master (telemetry_api.dart; body = utf8(jsonEncode(body)), null = no body) ----
   {
     tool: 'rest_phone_zone',
@@ -1423,7 +1404,7 @@ export const DOC_6_4_NAMES: readonly string[] = [
   'commissioning_release_crew', 'fleet_config_set', 'sync_request_snapshot', 'waypoints_command', 'routes_command',
   'zonewalk_control', 'sail_inventory_set', 'polar_filter_set', 'sailing_state_set', 'motion_exposure_override',
   'instrument_forget', 'crew_add', 'crew_remove', 'crew_merge', 'watch_schedule_set', 'watch_double_set', 'crew_photo_set',
-  'crew_acknowledge', 'crew_presence_set', 'pulse_proposal_answer', 'ota_command', 'sim_zone_set', 'sim_daylight_set',
+  'crew_acknowledge', 'crew_presence_set', 'pulse_proposal_answer', 'ota_command',
   'rest_phone_zone', 'maintenance_item_create',
   'maintenance_item_update', 'maintenance_item_delete', 'maintenance_event_create', 'maintenance_event_update',
   'maintenance_event_delete', 'log_note_create', 'log_note_update', 'log_note_delete', 'anchor_session_fuel_set',

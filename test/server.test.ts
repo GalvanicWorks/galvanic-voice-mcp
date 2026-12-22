@@ -84,8 +84,6 @@ const COMMANDS = [
   'routes_command',
   'sail_inventory_set',
   'sailing_state_set',
-  'sim_daylight_set',
-  'sim_zone_set',
   'sync_request_snapshot',
   'telemetry_history_request',
   'voice_command',

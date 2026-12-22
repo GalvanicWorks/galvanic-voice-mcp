@@ -333,7 +333,6 @@ commands only from an owner's account, and the Voices refuse what they do not al
 | Crew and watches | `crew_add`, `crew_remove`, `crew_merge`, `crew_photo_set`, `crew_presence_set`, `crew_acknowledge`, `crew_reminder`, `watch_schedule_set`, `watch_double_set` | the crew list and photos, presence on board, the watch schedule and its doubling, watch acknowledgement and reminders | owner |
 | Pulse bracelets | `bracelet_command`, `bracelet_list`, `bracelet_register`, `bracelet_unregister`, `commissioning_buzz`, `commissioning_assign_crew`, `commissioning_release_crew`, `pulse_proposal_answer`, `zonewalk_control` | register, list and command the Pulse bracelets, assign them to the crew, answer a bracelet's proposal, the zone walk | owner |
 | Maintenance and logbook | `maintenance_item_create`, `maintenance_item_update`, `maintenance_item_delete`, `maintenance_event_create`, `maintenance_event_update`, `maintenance_event_delete`, `log_note_create`, `log_note_update`, `log_note_delete`, `anchor_session_fuel_set` | maintenance items and their events, logbook notes, the fuel taken at a stay | owner |
-| Simulator | `sim_zone_set`, `sim_daylight_set` | the simulator's zone and daylight overrides | owner |
 
 A command answers with what it sent and, if a Voice refused it, the refusal with its reason.
 Where the Galvanic Sailing app waits for the boat's answer, the command waits as long as the
