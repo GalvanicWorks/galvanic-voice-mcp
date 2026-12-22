@@ -370,6 +370,7 @@ test('RP18 commissioning replies matched as the app matches them', async (t) => 
       () => [`gw/v1/galvanicvoice/${V}/bracelet/unregister/response`, { mac: 'AA:BB:CC:DD:EE:FF', ok: true }],
       10000,
     ],
+    ['bracelet_list', { voice: V }, '/bracelet/list/request', () => [`gw/v1/galvanicvoice/${V}/bracelet/list/response`, { bracelets: [{ mac: 'AA:BB:CC:DD:EE:FF' }] }], 10000],
     ['voice_register', { voice: V, target: OTHER }, '/voice/register', () => [`gw/v1/galvanicvoice/${V}/voice/register/response`, { device_id: OTHER.toUpperCase() }], 8000],
     ['voice_unregister', { voice: V, target: OTHER }, '/voice/unregister', () => [`gw/v1/galvanicvoice/${V}/voice/unregister/response`, { device_id: OTHER }], 10000],
   ];
@@ -422,6 +423,7 @@ const TABLE: [string, Record<string, unknown>, string[], Reply['wait']][] = [
   ['bracelet_command', { ...A, command: 'ALARM' }, ['gw/v1/bracelet/+/result'], { ms: 40000 }],
   ['bracelet_register', A, ['gw/v1/galvanicvoice/+/bracelet/register/response'], { ms: 30000 }],
   ['bracelet_unregister', A, ['gw/v1/galvanicvoice/+/bracelet/unregister/response'], { ms: 10000 }],
+  ['bracelet_list', A, ['gw/v1/galvanicvoice/+/bracelet/list/response'], { ms: 10000 }],
   ['voice_register', A, ['gw/v1/galvanicvoice/+/voice/register/response'], { ms: 8000 }],
   ['voice_unregister', A, ['gw/v1/galvanicvoice/+/voice/unregister/response'], { ms: 10000 }],
 ];
@@ -575,4 +577,12 @@ test('RP25 logs_tail: a redelivered chunk is kept once per seq, the later in the
       [1, 'b'],
     ],
   );
+});
+
+test('RP30 bracelet_list: only the asked Voice\'s list/response is the answer (galvanicvoice#1856)', (t) => {
+  t.after(() => h.stop());
+  const r = mqttRow('bracelet_list').reply!({ voice: 'GW-GV-2622-0002' }, undefined as never)!;
+  const msg = (topic: string) => ({ topic, payload: Buffer.from('{"bracelets":[]}'), retained: false }) as never;
+  assert.equal(r.ours(msg('gw/v1/galvanicvoice/gw-gv-2622-0002/bracelet/list/response')), true);
+  assert.equal(r.ours(msg('gw/v1/galvanicvoice/gw-gv-2622-0003/bracelet/list/response')), false);
 });

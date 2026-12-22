@@ -86,6 +86,7 @@ const BRACELET_RESULT_WAIT_MS = 40000; // mqtt_service.dart:2782 awaitBraceletRe
 const BRACELET_WAITED: ReadonlySet<string> = new Set(['BUZZ', 'ALARM']);
 const BRACELET_REGISTER_WAIT_MS = 30000; // add_pulse_screen.dart:917
 const BRACELET_UNREGISTER_WAIT_MS = 10000; // mqtt_pulses_mirror_service.dart:119 _kUnregisterTimeout
+const BRACELET_LIST_WAIT_MS = 10000; // galvanicvoice#1856: as unregister; the app has no bound
 const VOICE_REGISTER_WAIT_MS = 8000; // device_actions.dart:235
 const VOICE_UNREGISTER_WAIT_MS = 10000; // device_actions.dart:996 kVoiceUnregisterAnswerBound
 
@@ -435,8 +436,15 @@ function anchorBody(a: Record<string, unknown>): M | Refused {
     case 'weigh':
     case 'retrieve':
       return om(['action', act]);
-    case 'set_chain':
-      return need('length_m') ?? om(['action', act], ['length_m', dbl(a['length_m'] as number)]);
+    case 'set_chain': {
+      // galvanicvoice#1854: the Voice refuses 0 and below without an answer (main.cpp set_chain,
+      // "Invalid chain length"); refused here, with the reason, as the app does since #1847.
+      const miss = need('length_m');
+      if (miss !== null) return miss;
+      const l = a['length_m'] as number;
+      if (!(l > 0)) return { reason: 'bad_args', body: `set_chain needs length_m above 0 (got ${l}); the Voice ignores 0 and below` };
+      return om(['action', act], ['length_m', dbl(l)]);
+    }
     case 'set_position':
       return (
         need('lat', 'lon') ??
@@ -876,10 +884,17 @@ export const CATALOGUE: readonly Row[] = [
     tool: 'bracelet_list',
     kind: 'mqtt',
     description:
-      'Ask the master for its registered Pulse bracelets (…/bracelet/list/request). Returns once sent. The master answers on …/bracelet/list/response, not retained.',
+      "Ask the master for its registered Pulse bracelets (…/bracelet/list/request). Waits up to 10 s for that Voice's …/bracelet/list/response (not retained) and returns it as received, or no_reply.",
     // commissioning_handler.dart:589-591, QoS 0 (mqtt_service.dart _publishWithResult).
     input: z.object({ voice: level }),
     build: (a) => json(`gw/v1/galvanicvoice/${s(a, 'voice')}/bracelet/list/request`, om(), 0),
+    // galvanicvoice#1856: the Voice answers under its own id (commissioning.cpp:1122); the app
+    // waits on the screen with no bound (add_pulse_screen.dart:401-413), the 10 s are unregister's.
+    reply: (a) => ({
+      filters: ['gw/v1/galvanicvoice/+/bracelet/list/response'],
+      ours: (m) => lower(m.topic.split('/')[3]) === lower(a['voice']),
+      wait: { ms: BRACELET_LIST_WAIT_MS },
+    }),
   },
   {
     tool: 'bracelet_register',

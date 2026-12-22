@@ -97,3 +97,23 @@ test('RW3 next(): a live message after the barrier on the session filters; null 
   assert.match(r.rest?.got ?? '', /"reason":"counter"/);
   assert.equal(r.rest?.retained, false);
 });
+
+test('RW9 a QoS 0 publish that ends the session reaches the broker (galvanicvoice#1856)', async (t) => {
+  t.after(() => h.stop());
+  // Large enough that the socket is still writing when the session returns.
+  const big = Buffer.alloc(4 * 1024 * 1024, 0x61);
+  const r = await session([], async (io) => {
+    const a = await io.publish('gw/v1/galvanicvoice/gw-gv-2622-0002/bracelet/list/request', big, { qos: 0, retain: false });
+    const b = await io.publish('gw/v1/commissioning/buzz', Buffer.from('{"mac":"x","ring_type":6}'), { qos: 0, retain: false });
+    return [a, b];
+  });
+  assert.equal(r.ok, true);
+  await new Promise((res) => setTimeout(res, 500));
+  assert.deepEqual(
+    h.relay.broker.published.map((p) => [p.topic, p.payload.length]),
+    [
+      ['gw/v1/galvanicvoice/gw-gv-2622-0002/bracelet/list/request', big.length],
+      ['gw/v1/commissioning/buzz', 25],
+    ],
+  );
+});

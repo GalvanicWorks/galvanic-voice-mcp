@@ -276,3 +276,20 @@ test('C6-4e signWithRetry: "no target Voice yet" asks the authority; no live /st
   assert.equal(r3.kind, 'notNow');
   assert.deepEqual(c.published, []);
 });
+
+test('C6-6 set_chain: a length of 0 or less answers bad_args with the reason, nothing published (galvanicvoice#1854)', async (t) => {
+  t.after(() => h.stop());
+  await ready();
+  const m = await connect(h.session);
+  t.after(() => m.close());
+  for (const length_m of [0, -5]) {
+    const r = await call(m.client, 'anchor_command', { voice: V, action: 'set_chain', length_m });
+    assert.equal(r.isError, true, String(length_m));
+    assert.equal(r.s['reason'], 'bad_args', JSON.stringify(r.s));
+    assert.match(JSON.stringify(r.s), /above 0/);
+  }
+  assert.equal(h.relay.broker.published.length, 0);
+  const ok = await call(m.client, 'anchor_command', { voice: V, action: 'set_chain', length_m: 30 });
+  assert.equal(ok.isError, false, JSON.stringify(ok.s));
+  assert.equal(h.relay.broker.published.filter((p) => p.topic.endsWith('/anchor/command')).length, 1);
+});

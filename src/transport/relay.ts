@@ -524,6 +524,10 @@ export class RelayTransport {
     } finally {
       o.signal.removeEventListener('abort', onAbort);
       this.#open.delete(close);
+      // galvanicvoice#1856: a QoS 0 publish "sent" is only handed to the socket; a forced end
+      // dropped what was still queued. A clean session ends with DISCONNECT behind every queued
+      // packet, bounded; a failed or cancelled one is cut at once.
+      if (failed === null && client !== null && (client as MqttClient).connected) await endGently(client);
       close();
     }
   }
@@ -614,4 +618,17 @@ export class RelayTransport {
       req.end(body ?? undefined);
     });
   }
+}
+
+/** How long a clean session waits for its queued packets and DISCONNECT to leave (galvanicvoice#1856). */
+export const CLOSE_FLUSH_MS = 5000;
+
+function endGently(c: MqttClient): Promise<void> {
+  return new Promise((resolve) => {
+    const t = setTimeout(resolve, CLOSE_FLUSH_MS);
+    c.end(false, {}, () => {
+      clearTimeout(t);
+      resolve();
+    });
+  });
 }
