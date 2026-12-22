@@ -66,8 +66,16 @@ test('FX0 publisher fixture sha256 equals PROVENANCE-publishers.md', () => {
   assert.equal(f.version, 1);
 });
 
+// App publishers the connector deliberately does not offer: the fixture keeps the app's cases,
+// the catalogue has no row for them.
+const NOT_OFFERED: Record<string, string> = {
+  // galvanicvoice#1862: the Voice logs "applied" and changes nothing; parked with #1842.
+  watch_double_set: 'no effect on the Voice',
+};
+
 test('FX1 every MQTT fixture case is built byte for byte', () => {
   for (const c of fixture().mqtt) {
+    if (c.tool in NOT_OFFERED) continue;
     const r = row(c.tool);
     assert.ok(r && r.kind === 'mqtt', `${c.dart}: no MQTT tool ${c.tool}`);
     const args = r.input.parse(c.args) as Record<string, unknown>;
@@ -100,7 +108,10 @@ test('FX3 catalogue and fixture cover each other; Doc 0132 §6.4 is exactly what
   const f = fixture();
   const cased = new Set<string>([...f.mqtt, ...f.rest].map((c: Json) => c.tool as string));
   for (const r of CATALOGUE) assert.ok(cased.has(r.tool), `tool ${r.tool} has no fixture case`);
-  for (const t of cased) assert.ok(row(t), `fixture tool ${t} not in the catalogue`);
+  for (const t of cased) {
+    if (t in NOT_OFFERED) assert.equal(row(t), undefined, `${t} is listed as not offered but is in the catalogue`);
+    else assert.ok(row(t), `fixture tool ${t} not in the catalogue`);
+  }
   const verbs = new Set<string>(f.mqtt.filter((c: Json) => c.tool === 'voice_command').map((c: Json) => c.args.verb as string));
   for (const v of Object.keys(VERBS)) assert.ok(verbs.has(v), `verb ${v} has no fixture case`);
   const built = new Set<string>([...CATALOGUE.map((r) => r.tool), ...Object.keys(VERBS).map((v) => `voice_command:${v}`)]);

@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 
 import { FILTERS } from '../src/tools/read.js';
-import { HEADER_WAIT_MS, STATUS_FILTER } from '../src/transport/relay.js';
+import { HEADER_WAIT_MS, RelayTransport, STATUS_FILTER } from '../src/transport/relay.js';
 import { refusal } from './helpers/fake_relay.js';
 import { BOAT, type Harness, harness, masterStatus, noAbort, signIn } from './helpers/harness.js';
 
@@ -216,4 +216,33 @@ test('RT12 (amended: no standing stream) every read opens its own session and cl
 test('RT14 the header wait is the app kHeaderTimeout, 20 s', async (t) => {
   t.after(() => h.stop());
   assert.equal(HEADER_WAIT_MS, 20_000);
+});
+
+test('RT-1861 a wss relay that accepts and never answers fails at the handshake wait, not twice it (galvanicvoice#1861)', async (t) => {
+  const { createServer } = await import('node:net');
+  const held: import('node:net').Socket[] = [];
+  const srv = createServer((sock) => held.push(sock)); // accepts, never answers
+  await new Promise<void>((r) => srv.listen(0, '127.0.0.1', r));
+  t.after(() => {
+    for (const s of held) s.destroy();
+    srv.close();
+    return h.stop();
+  });
+  const port = (srv.address() as import('node:net').AddressInfo).port;
+  const relay = new RelayTransport({
+    relayBase: `https://127.0.0.1:${port}`,
+    relayWsBase: `wss://127.0.0.1:${port}`,
+    log: () => undefined,
+    cacheMaxTopics: null,
+    handshakeWaitMs: 1000,
+    onUnauthorized: async () => undefined,
+  });
+  const t0 = Date.now();
+  const r = await relay.read('aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee', 'jwt', { filters: [], signal: new AbortController().signal });
+  const ms = Date.now() - t0;
+  assert.equal(r.ok, false);
+  if (r.ok) return;
+  assert.equal(r.kind, 'network');
+  assert.match((r as { message: string }).message, /no answer from the relay within 1 s/);
+  assert.ok(ms >= 950 && ms < 1500, `failed after ${ms} ms`);
 });

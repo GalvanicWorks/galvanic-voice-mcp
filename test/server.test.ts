@@ -93,7 +93,6 @@ const COMMANDS = [
   'voice_register',
   'voice_time_set',
   'voice_unregister',
-  'watch_double_set',
   'watch_schedule_set',
   'waypoints_command',
   'zonewalk_control',

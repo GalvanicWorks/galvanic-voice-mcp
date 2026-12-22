@@ -1201,19 +1201,6 @@ export const CATALOGUE: readonly Row[] = [
     build: (a) => crew('gw/v1/crew/watch_schedule', fromJs(a['schedule']), true),
   },
   {
-    tool: 'watch_double_set',
-    kind: 'mqtt',
-    description: 'Publish the watch doubling overlay; overlay null revokes it (gw/v1/crew/watch_double, retained).',
-    // crew_handler.dart:488-491: null → '{}'.
-    input: z.object({ overlay: map.nullable() }),
-    build(a) {
-      const o = a['overlay'];
-      return o === null || o === undefined
-        ? { topic: 'gw/v1/crew/watch_double', payload: '{}', qos: 1, retain: true }
-        : crew('gw/v1/crew/watch_double', fromJs(o), true);
-    },
-  },
-  {
     tool: 'crew_photo_set',
     kind: 'mqtt',
     description: "A crew member's photo thumbnail, base64 (gw/v1/crew/<crew_id>/photo, retained).",
@@ -1418,7 +1405,7 @@ export const DOC_6_4_NAMES: readonly string[] = [
   'bracelet_unregister', 'voice_register', 'voice_unregister', 'commissioning_buzz', 'commissioning_assign_crew',
   'commissioning_release_crew', 'fleet_config_set', 'sync_request_snapshot', 'waypoints_command', 'routes_command',
   'zonewalk_control', 'sail_inventory_set', 'polar_filter_set', 'sailing_state_set', 'motion_exposure_override',
-  'instrument_forget', 'crew_add', 'crew_remove', 'crew_merge', 'watch_schedule_set', 'watch_double_set', 'crew_photo_set',
+  'instrument_forget', 'crew_add', 'crew_remove', 'crew_merge', 'watch_schedule_set', 'crew_photo_set',
   'crew_acknowledge', 'crew_presence_set', 'pulse_proposal_answer', 'ota_command',
   'rest_phone_zone', 'maintenance_item_create',
   'maintenance_item_update', 'maintenance_item_delete', 'maintenance_event_create', 'maintenance_event_update',

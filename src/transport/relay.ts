@@ -181,6 +181,8 @@ export interface RelayOptions {
   log: (l: string) => void;
   now?: () => number;
   cacheMaxTopics: number | null;
+  /** The wait for the relay's answer to the WebSocket upgrade; HEADER_WAIT_MS unless a test sets it. */
+  handshakeWaitMs?: number;
   /** Called on a 401: the cached GwJwt is dropped. */
   onUnauthorized: () => Promise<void>;
 }
@@ -306,9 +308,22 @@ export class RelayTransport {
     return {
       open: (fail) => {
         const url = `${this.#o.relayWsBase}/boat/${encodeURIComponent(uuid)}/mqtt`;
-        const w = new WebSocket(url, ['mqtt'], { headers: { Authorization: `Bearer ${jwt}` }, handshakeTimeout: HEADER_WAIT_MS });
+        const waitMs = this.#o.handshakeWaitMs ?? HEADER_WAIT_MS;
+        const w = new WebSocket(url, ['mqtt'], { headers: { Authorization: `Bearer ${jwt}` }, handshakeTimeout: waitMs });
         ws = w;
         return new Promise<Duplex | null>((resolve) => {
+          // galvanicvoice#1861: over wss the ws library reports handshakeTimeout only after twice
+          // the time (40 s for 20 s); the wait is enforced here.
+          const timer = setTimeout(() => {
+            fail({ ok: false, kind: 'network', message: `no answer from the relay within ${waitMs / 1000} s` });
+            w.terminate();
+            resolve(null);
+          }, waitMs);
+          const settled = (): void => clearTimeout(timer);
+          w.once('upgrade', settled);
+          w.once('unexpected-response', settled);
+          w.once('error', settled);
+          w.once('close', settled);
           w.on('unexpected-response', (req, res) => {
             const chunks: Buffer[] = [];
             res.on('data', (c: Buffer) => chunks.push(c));
